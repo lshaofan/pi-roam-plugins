@@ -1,0 +1,247 @@
+/* Next-step suggestion chips anchored cleanly above the Pi Roam composer.
+ * Uses CSS `:global([data-composer-below]:has([data-next-steps-bar]))` to place the bar
+ * right above `[data-composer]` inside `.dock` (flex-direction: column) while keeping
+ * `ComposerParts` `insert` and `focus` native without replacing built-in components. */
+
+:global([data-composer-below]:has([data-next-steps-bar])) {
+	order: -1;
+	display: block;
+	margin-block: 0;
+	inline-size: 100%;
+}
+
+.wrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375rem;
+	inline-size: 100%;
+	padding-block-end: 0.125rem;
+}
+
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding-inline: 0.125rem;
+}
+
+.heading {
+	color: var(--semantic-color-text-secondary, color-mix(in srgb, currentColor 55%, transparent));
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.72rem;
+	font-weight: 500;
+	line-height: 1.2;
+	letter-spacing: 0.01em;
+	user-select: none;
+}
+
+.dismissButton {
+	appearance: none;
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1.625rem;
+	block-size: 1.625rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small, 0.375rem);
+	background: transparent;
+	color: var(--semantic-color-text-secondary, color-mix(in srgb, currentColor 60%, transparent));
+	cursor: pointer;
+	opacity: 0.78;
+	transition:
+		opacity var(--semantic-transition-feedback, 140ms ease),
+		background-color var(--semantic-transition-feedback, 140ms ease),
+		color var(--semantic-transition-feedback, 140ms ease);
+}
+
+.dismissButton:hover {
+	opacity: 1;
+	background: var(--semantic-color-background-fill-ghost-hover, color-mix(in srgb, currentColor 10%, transparent));
+	color: var(--semantic-color-text-primary, inherit);
+}
+
+.dismissButton svg {
+	inline-size: 1rem;
+	block-size: 1rem;
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3125rem;
+	inline-size: 100%;
+}
+
+.chip {
+	--ns-accent: var(--semantic-color-border-information, #60a5fa);
+	--ns-border: var(--semantic-color-border-subtle, color-mix(in srgb, currentColor 14%, transparent));
+	box-sizing: border-box;
+	display: flex;
+	align-items: stretch;
+	inline-size: 100%;
+	border: 1px solid var(--ns-border);
+	border-radius: var(--semantic-dimension-radius-medium, 0.5rem);
+	background: var(--semantic-color-background-surface, color-mix(in srgb, currentColor 4%, transparent));
+	color: var(--semantic-color-text-primary);
+	overflow: hidden;
+	transition:
+		border-color var(--semantic-transition-feedback, 140ms ease),
+		background-color var(--semantic-transition-feedback, 140ms ease);
+}
+
+.chip:hover {
+	border-color: color-mix(in srgb, var(--ns-accent) 45%, var(--ns-border));
+	background: color-mix(in srgb, var(--ns-accent) 7%, var(--semantic-color-background-surface, transparent));
+}
+
+.sendButton {
+	appearance: none;
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.42rem 0.65rem 0.42rem 0.6rem;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-family: var(--semantic-font-family-ui);
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	text-align: start;
+	cursor: pointer;
+}
+
+.sendButton:focus-visible,
+.editButton:focus-visible,
+.dismissButton:focus-visible {
+	outline: 2px solid var(--semantic-color-border-information, #60a5fa);
+	outline-offset: -2px;
+}
+
+.sendButton:disabled,
+.editButton:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+
+.arrow {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 0.875rem;
+	block-size: 0.875rem;
+	color: var(--semantic-color-text-secondary, color-mix(in srgb, currentColor 50%, transparent));
+	transition:
+		color var(--semantic-transition-feedback, 140ms ease),
+		transform var(--semantic-transition-feedback, 140ms ease);
+}
+
+.chip:hover .arrow {
+	color: var(--ns-accent);
+	transform: translate(1px, -1px);
+}
+
+.arrow svg {
+	inline-size: 0.8125rem;
+	block-size: 0.8125rem;
+	display: block;
+}
+
+.tag {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	padding: 0.0625rem 0.375rem;
+	border-radius: 0.25rem;
+	background: color-mix(in srgb, var(--ns-accent) 14%, transparent);
+	color: var(--ns-accent);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	line-height: 1.45;
+	letter-spacing: 0.01em;
+	white-space: nowrap;
+}
+
+.prompt {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	word-break: break-word;
+}
+
+.editButton {
+	appearance: none;
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 2rem;
+	padding: 0;
+	border: 0;
+	border-inline-start: 1px solid transparent;
+	background: transparent;
+	color: var(--semantic-color-text-secondary, color-mix(in srgb, currentColor 55%, transparent));
+	cursor: pointer;
+	opacity: 0.55;
+	transition:
+		opacity var(--semantic-transition-feedback, 140ms ease),
+		border-color var(--semantic-transition-feedback, 140ms ease),
+		background-color var(--semantic-transition-feedback, 140ms ease),
+		color var(--semantic-transition-feedback, 140ms ease);
+}
+
+.chip:hover .editButton,
+.editButton:focus-visible,
+.editButtonInserted {
+	opacity: 1;
+	border-inline-start-color: var(--ns-border);
+}
+
+.editButton:hover {
+	background: var(--semantic-color-background-fill-ghost-hover, color-mix(in srgb, currentColor 10%, transparent));
+	color: var(--semantic-color-text-primary, inherit);
+}
+
+.editButtonInserted {
+	color: var(--semantic-color-text-success, #4ade80);
+}
+
+.editButton svg {
+	inline-size: 0.875rem;
+	block-size: 0.875rem;
+}
+
+@media (max-width: 47.99rem) {
+	.dismissButton {
+		inline-size: 2rem;
+		block-size: 2rem;
+	}
+
+	.sendButton {
+		min-block-size: 2.375rem;
+	}
+
+	.editButton {
+		inline-size: 2.375rem;
+		opacity: 0.85;
+		border-inline-start-color: var(--ns-border);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.chip,
+	.arrow,
+	.editButton,
+	.dismissButton {
+		transition: none;
+	}
+}

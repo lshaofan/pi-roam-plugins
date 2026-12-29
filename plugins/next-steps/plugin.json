@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "lshaofan.next-steps",
+	"version": "0.1.0",
+	"title": "Next Steps",
+	"description": "Interactive next-step suggestion chips above the composer: click to send directly, or insert into the composer to edit.",
+	"icon": "steps",
+	"requires": ["pi.harness", "pi.sessions", "pi.transcript"]
+}
