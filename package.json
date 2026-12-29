@@ -1,0 +1,18 @@
+{
+	"name": "@lshaofan/pi-roam-plugins",
+	"version": "0.1.0",
+	"description": "A collection of native Pi Roam productivity plugins.",
+	"type": "module",
+	"license": "MIT",
+	"repository": "github:lshaofan/pi-roam-plugins",
+	"keywords": ["pi-roam-plugin"],
+	"exports": {
+		"./turn-timeline/contract": "./plugins/turn-timeline/contract.ts"
+	},
+	"chord": {
+		"plugins": ["plugins/*"]
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-roam": "^1.12.0"
+	}
+}

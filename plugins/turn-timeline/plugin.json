@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "lshaofan.turn-timeline",
+	"version": "0.1.0",
+	"title": "Turn Timeline",
+	"description": "Codex-style left-edge conversation tick rail with hover preview, bookmarks, and click-to-jump across long sessions.",
+	"icon": "steps",
+	"requires": ["pi.harness", "pi.sessions", "pi.transcript"]
+}
